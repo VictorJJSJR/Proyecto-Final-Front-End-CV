@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- Agrega la meta viewport para que se vea bien en dispositivos móviles -->
+  <title>CV</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/cv-data.js" defer></script>
+  <script src="./js/base.js" defer></script>
+  <script src="./js/settings.js" defer></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", function () {
+      const links = document.querySelectorAll("nav a[data-section]");
+      const sections = document.querySelectorAll("main section");
+
+      function showSection(id) {
+        sections.forEach(section => {
+          section.style.display = section.id === id ? "block" : "none";
+        });
+      }
+
+      links.forEach(link => {
+        link.addEventListener("click", function (event) {
+          event.preventDefault();
+          const id = this.getAttribute("href").substring(1);
+          showSection(id);
+          history.replaceState(null, "", "#" + id);
+        });
+      });
+
+      const initial = window.location.hash ? window.location.hash.substring(1) : sections[0]?.id;
+      const sectionExists = Array.from(sections).some(section => section.id === initial);
+      showSection(sectionExists ? initial : sections[0]?.id);
+    });
+  </script>
+</head>
+<body>
+  <div class="site-settings">
+    <button id="settingsToggle" class="settings-toggle" type="button" aria-label="Abrir ajustes" aria-controls="settingsPanel" aria-expanded="false" title="Ajustes">⚙</button>
+    <div id="settingsPanel" class="settings-panel" aria-label="Ajustes" hidden>
+      <h2>Ajustes</h2>
+      <label class="setting-row" for="darkModeToggle"><span>Modo oscuro</span><input id="darkModeToggle" type="checkbox" role="switch"></label>
+      <label class="setting-row" for="musicToggle"><span>Música ambiental</span><input id="musicToggle" type="checkbox" role="switch"></label>
+    </div>
+  </div>
+  <aside id="musicPopup" class="music-popup" aria-label="Controles de música ambiental" hidden>
+    <button id="musicClose" class="music-close" type="button" aria-label="Cerrar y detener música" title="Cerrar">×</button>
+    <strong>Música ambiental</strong>
+    <div class="music-controls">
+      <button id="musicPause" type="button" aria-label="Pausar música" title="Pausar">⏸</button>
+      <button id="musicStop" type="button" aria-label="Detener música" title="Detener">■</button>
+    </div>
+  </aside>
+  <audio id="ambientAudio" src="./IMG/Aylex%20-%20Innovating%20Care%20(freetouse.com).mp3" preload="none" loop></audio>
+
+  <header>
+    <div class="container">
+      <h1 id="baseName">Victor Javier Jurado Sanchez Jr.</h1>
+      <p id="baseHeadline" class="muted">Estudiante de Ingeniería en Sistemas de Información (ISI)</p>
+      <p id="baseTagline" class="muted">Programador Full-Stack y Project Manager</p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container">
+      <ul>
+        <li><a href="#perfil" data-section>Perfil</a></li>
+        <li><a href="#experiencia" data-section>Experiencia</a></li>
+        <li><a href="#formacion" data-section>Formación</a></li>
+        <li><a href="#habilidades" data-section>Habilidades</a></li>
+        <li><a href="#certificaciones" data-section>Certificaciones</a></li>
+        <li><a href="#herramientas" data-section>Herramientas</a></li>
+        <li><a href="#proyecto" data-section>Proyectos</a></li>
+        <li><a href="#contacto" data-section>Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="perfil">
+      <h2>Perfil Profesional</h2>
+      <div class="grid-2 profile-layout">
+        <div class="profile-copy">
+          <p id="baseSummary">Estudiante de ingeniería y desarrollador web/móvil. Combino el desarrollo Front-End y el manejo de bases de datos con la gestión de proyectos para construir software intuitivo, bien pensado y fácil de usar.</p>
+          <p><a class="profile-button" href="./Extendido.html">Ver CV extendido</a></p>
+        </div>
+        <div class="profile-photo-wrap">
+          <img id="basePhoto" class="profile-photo is-hidden" src="./IMG/FOTO1.jpg" alt="Fotografía de Victor Javier Jurado Sanchez Jr.">
+          <div id="basePhotoFallback" class="profile-photo-fallback">VJ</div>
+        </div>
+      </div>
+
+      <h3>Intereses</h3>
+      <div id="baseInterestList" class="interests-grid">
+        <article class="interest-card">
+          <div class="interest-header"><strong>Programación</strong><span class="interest-rating">5/5</span></div>
+          <div class="interest-meter" role="progressbar" aria-label="Interés en Programación" aria-valuemin="0" aria-valuemax="5" aria-valuenow="5"><div class="interest-meter-fill" style="width: 100%"></div></div>
+        </article>
+        <article class="interest-card">
+          <div class="interest-header"><strong>Música</strong><span class="interest-rating">4/5</span></div>
+          <div class="interest-meter" role="progressbar" aria-label="Interés en Música" aria-valuemin="0" aria-valuemax="5" aria-valuenow="4"><div class="interest-meter-fill" style="width: 80%"></div></div>
+        </article>
+        <article class="interest-card">
+          <div class="interest-header"><strong>Lectura</strong><span class="interest-rating">5/5</span></div>
+          <div class="interest-meter" role="progressbar" aria-label="Interés en Lectura" aria-valuemin="0" aria-valuemax="5" aria-valuenow="5"><div class="interest-meter-fill" style="width: 100%"></div></div>
+        </article>
+        <article class="interest-card">
+          <div class="interest-header"><strong>Caminar</strong><span class="interest-rating">3/5</span></div>
+          <div class="interest-meter" role="progressbar" aria-label="Interés en Caminar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3"><div class="interest-meter-fill" style="width: 60%"></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experiencia">
+      <h2>Experiencia Profesional</h2>
+      <div id="baseExperience">
+        <article>
+          <h3>Sistema de Gestión y Agenda para Carpinterías</h3>
+          <p><strong>Rol:</strong> Project Manager y Documentador</p>
+          <p class="muted">Periodo: 2025</p>
+          <p>Aplicación web de agenda de tareas para el taller de Carpintería de la Universidad de Sonora, Campus Hermosillo. Permite gestionar peticiones, asignar responsables, herramientas y equipos, dar seguimiento al progreso y generar reportes de tareas.</p>
+        </article>
+        <article>
+          <h3>Plataforma Logística de Paquetería</h3>
+          <p><strong>Rol:</strong> Project Manager y Desarrollador Front-End</p>
+          <p class="muted">Periodo: 2026</p>
+          <p>Proyecto multiplataforma para gestionar trabajadores, paquetes, incidencias y rutas, con monitoreo de los camiones de entrega. Incluía aplicaciones móviles para repartidores y usuarios.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="formacion">
+      <h2>Formación Académica</h2>
+      <article>
+        <h3>Ingeniería en Sistemas de Información (ISI)</h3>
+        <p>Universidad de Sonora, Campus Hermosillo</p>
+        <p class="muted">Año de inicio 2022 – Actualidad</p>
+        <p><strong>Áreas de enfoque:</strong> Desarrollo web y desarrollo móvil.</p>
+      </article>
+    </section>
+
+    <section id="habilidades">
+      <h2>Habilidades</h2>
+      <div id="baseSkills" class="grid-2 skills-grid">
+        <article class="skill-card">
+          <div class="skill-card-heading"><h3>Habilidades técnicas</h3><img src="./IMG/hardskills.png" alt="" aria-hidden="true"></div>
+          <ul><li>Desarrollo web Front-End: HTML5, CSS3, JavaScript y Bootstrap</li><li>Desarrollo móvil para Android</li><li>Diseño y gestión de bases de datos con MySQL</li><li>Desarrollo Back-End e integración de APIs</li></ul>
+        </article>
+        <article class="skill-card">
+          <div class="skill-card-heading"><h3>Habilidades blandas</h3><img src="./IMG/soft_skills.png" alt="" aria-hidden="true"></div>
+          <ul><li>Gestión de proyectos y liderazgo de equipos</li><li>Planificación ágil y documentación técnica</li><li>Resolución analítica de problemas</li><li>Adaptabilidad y reestructuración de flujos de trabajo</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="certificaciones">
+      <h2>Certificaciones y Cursos</h2>
+      <ul id="baseCertifications">
+        <li>Curso de testing estático — CódigoFacilito (2025)</li>
+        <li>Fundamentos de AWS — AWS (2025)</li>
+      </ul>
+    </section>
+
+    <section id="herramientas">
+      <h2>Herramientas</h2>
+      <div id="baseTools" class="tools-grid">
+        <article class="tool-category-card"><h3>Desarrollo y entornos</h3><ul><li>Android Studio</li><li>Visual Studio Code</li><li>Git</li><li>GitHub</li></ul></article>
+        <article class="tool-category-card"><h3>Diseño y prototipado</h3><ul><li>Figma</li></ul></article>
+        <article class="tool-category-card"><h3>Gestión y productividad</h3><ul><li>Jira</li><li>Office</li><li>Google Workspace</li></ul></article>
+        <article class="tool-category-card"><h3>Bases de datos y servidores</h3><ul><li>MySQL Workbench</li></ul></article>
+      </div>
+    </section>
+
+    <section id="proyecto">
+      <h2>Proyectos</h2>
+      <div id="baseGallery">
+      <article>
+        <h3>Proyectos recientes</h3>
+        <p>Los detalles de los proyectos se encuentran en la sección de Experiencia Profesional.</p>
+      </article>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <ul id="baseContactDetails">
+        <li><strong>Correo electrónico:</strong> <a href="mailto:a220208232@unison.mx">a220208232@unison.mx</a></li>
+        <li><strong>GitHub / Portafolio:</strong> <a href="https://github.com/VictorJJSJR" target="_blank" rel="noopener noreferrer">github.com/VictorJJSJR</a></li>
+        <li><strong>Ubicación:</strong> Hermosillo, Sonora, México.</li>
+      </ul>
+
+      <details class="contact-card">
+        <summary>O quieres informarme directamente?</summary>
+        <form id="baseContactForm">
+          <label for="nombre">Nombre:</label><br>
+          <input type="text" id="nombre" name="nombre" autocomplete="name"><br><br>
+
+          <label for="correo">Correo:</label><br>
+          <input type="email" id="correo" name="correo" autocomplete="email"><br><br>
+
+          <label for="mensaje">Mensaje:</label><br>
+          <textarea id="mensaje" name="mensaje" rows="4"></textarea><br><br>
+
+          <button type="submit">Enviar</button>
+          <p id="baseContactStatus" class="muted" hidden>El formulario es visual y todavía no está conectado a un servicio de envío. Puedes escribirme por correo.</p>
+        </form>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>2026</p>
+  </footer>
+</body>
+</html>

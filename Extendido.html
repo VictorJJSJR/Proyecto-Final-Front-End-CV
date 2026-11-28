@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Currículum y portafolio profesional de Victor Javier Jurado Sanchez Jr.">
+  <title>Currículum vitae extendido</title>
+  <link rel="stylesheet" href="./bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="./css/extendido.css">
+  <script src="./js/cv-data.js" defer></script>
+  <script src="./js/app.js" defer></script>
+  <script src="./js/settings.js" defer></script>
+</head>
+<body>
+  <div class="site-settings">
+    <button id="settingsToggle" class="settings-toggle" type="button" aria-label="Abrir ajustes" aria-controls="settingsPanel" aria-expanded="false" title="Ajustes">⚙</button>
+    <div id="settingsPanel" class="settings-panel" aria-label="Ajustes" hidden>
+      <h2>Ajustes</h2>
+      <label class="setting-row" for="darkModeToggle"><span>Modo oscuro</span><input id="darkModeToggle" type="checkbox" role="switch"></label>
+      <label class="setting-row" for="musicToggle"><span>Música ambiental</span><input id="musicToggle" type="checkbox" role="switch"></label>
+    </div>
+  </div>
+  <aside id="musicPopup" class="music-popup" aria-label="Controles de música ambiental" hidden>
+    <button id="musicClose" class="music-close" type="button" aria-label="Cerrar y detener música" title="Cerrar">×</button>
+    <strong>Música ambiental</strong>
+    <div class="music-controls">
+      <button id="musicPause" type="button" aria-label="Pausar música" title="Pausar">⏸</button>
+      <button id="musicStop" type="button" aria-label="Detener música" title="Detener">■</button>
+    </div>
+  </aside>
+  <audio id="ambientAudio" src="./IMG/Aylex%20-%20Innovating%20Care%20(freetouse.com).mp3" preload="none" loop></audio>
+
+  <header id="top" class="cv-hero py-5">
+    <div class="container">
+      <div class="row align-items-center justify-content-center g-4">
+        <div class="col-12 col-md-4 col-lg-3 text-center">
+          <img id="profilePhoto" class="cv-profile-photo d-none" alt="">
+          <div id="photoFallback" class="cv-photo-fallback mx-auto" aria-label="Fotografía no disponible">VJ</div>
+        </div>
+        <div class="col-12 col-md-8 col-lg-9 text-center text-md-start">
+          <p id="profileHeadline" class="lead mb-2"></p>
+          <h1 id="fullName" class="display-5 fw-bold">Currículum vitae</h1>
+          <div id="profileRoles" class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2 mb-3"></div>
+          <p id="profileSummary" class="cv-hero-summary mb-4"></p>
+          <div class="cv-hero-actions d-flex flex-wrap justify-content-center justify-content-md-start gap-2">
+            <a class="btn btn-outline-secondary" href="./Plantilla.html">Ver versión base</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm" aria-label="Navegación del currículum">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="#top">CV extendido</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#cvNav" aria-controls="cvNav" aria-expanded="false" aria-label="Abrir o cerrar navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="cvNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#perfil">Perfil</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experiencia">Experiencia</a></li>
+          <li class="nav-item"><a class="nav-link" href="#formacion">Formación</a></li>
+          <li class="nav-item"><a class="nav-link" href="#habilidades">Habilidades</a></li>
+          <li class="nav-item"><a class="nav-link" href="#certificaciones">Certificaciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="#herramientas">Herramientas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="mainContent" class="container py-4" aria-busy="true">
+    <p id="cvLoading" class="alert alert-info" role="status">Cargando información del currículum…</p>
+    <p id="cvLoadError" class="alert alert-danger d-none" role="alert"></p>
+
+    <section id="perfil" class="cv-section card shadow-sm mb-4">
+      <div class="card-body p-4">
+        <h2 class="h3 card-title">Perfil</h2>
+        <p id="profileDescription"></p>
+        <h3 class="h5 mt-4">Intereses</h3>
+        <div id="interestRows" class="interests-grid"></div>
+      </div>
+    </section>
+
+    <section id="experiencia" class="cv-section mb-4">
+      <h2 class="h3 mb-3">Experiencia profesional y proyectos</h2>
+      <div id="experienceCards" class="row g-4"></div>
+    </section>
+
+    <section id="formacion" class="cv-section mb-4">
+      <h2 class="h3 mb-3">Formación académica</h2>
+      <div id="educationCards" class="row g-4"></div>
+    </section>
+
+    <section id="habilidades" class="cv-section mb-4">
+      <h2 class="h3 mb-3">Habilidades</h2>
+      <div id="skillCards" class="row g-4"></div>
+    </section>
+
+    <section id="certificaciones" class="cv-section mb-4">
+      <h2 class="h3 mb-3">Certificaciones y cursos</h2>
+      <div id="certificationCards" class="row row-cols-1 row-cols-md-2 g-4"></div>
+    </section>
+
+    <section id="herramientas" class="cv-section mb-4">
+      <h2 class="h3 mb-3">Herramientas</h2>
+      <div id="toolCards" class="row row-cols-1 row-cols-md-2 g-4"></div>
+    </section>
+
+    <section id="contacto" class="cv-section card shadow-sm mb-4">
+      <div class="card-body p-4">
+        <h2 class="h3 card-title">Contacto</h2>
+        <ul id="contactDetails" class="list-unstyled mb-0"></ul>
+
+        <details class="card contact-card mt-4">
+          <summary class="card-header fw-semibold">O quieres informarme directamente?</summary>
+          <div class="card-body">
+            <form id="contactForm">
+              <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre:</label>
+                <input type="text" class="form-control" id="nombre" name="nombre" autocomplete="name">
+              </div>
+              <div class="mb-3">
+                <label for="correo" class="form-label">Correo:</label>
+                <input type="email" class="form-control" id="correo" name="correo" autocomplete="email">
+              </div>
+              <div class="mb-3">
+                <label for="mensaje" class="form-label">Mensaje:</label>
+                <textarea class="form-control" id="mensaje" name="mensaje" rows="4"></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Enviar</button>
+              <p id="contactStatus" class="alert alert-info d-none mt-3 mb-0" role="status"></p>
+            </form>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cv-footer py-3 text-center">
+    <p class="mb-0">© <span id="currentYear">2026</span> Victor Javier Jurado Sanchez Jr.</p>
+  </footer>
+
+  <script src="./bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>
