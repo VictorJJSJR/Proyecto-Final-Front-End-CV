@@ -1,6 +1,8 @@
 # Proyecto-Final-Front-End-CV
 Este repositorio contiene la actividad final de la materia de Diseño Front-End del estudiante Victor Javier Jurado Sanchez Jr.
 
+El proyecto tiene 2 proyectos .HTML, pero Plantilla.html es el principal
+
 Funcionalidades:
 - Presenta perfil, intereses, experiencia y proyectos, formación, habilidades, certificaciones, herramientas y datos de contacto.
 - Permite cambiar entre la versión base y la extendida.
