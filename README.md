@@ -13,23 +13,5 @@ Funcionalidades
 - Muestra enlaces relacionados con algunos proyectos.
 - Incluye formularios de contacto visuales. Actualmente no envían mensajes a un servicio; al enviarlos muestran un aviso.
 
-Estructura del proyecto
-PLANTILLA_BASE/
-|-- Plantilla.html          Página base del currículum.
-|-- Extendido.html          Página extendida, diseñada con Bootstrap.
-|-- css/
-|   |-- style.css           Estilos de la página base.
-|   |-- extendido.css       Estilos de la página extendida.
-|-- js/
-|   |-- cv-data.js          Datos compartidos del currículum y portafolio.
-|   |-- base.js             Inserta los datos en la página base.
-|   |-- app.js              Inserta los datos en la página extendida.
-|   |-- settings.js         Controla ajustes, tema oscuro y música.
-|-- bootstrap/
-|   |-- bootstrap.min.css   Estilos locales de Bootstrap 5.3.9.
-|   |-- bootstrap.bundle.min.js
-|   |-- LICENSE             Licencia de Bootstrap.
-|-- IMG/                    Recursos gráficos, de audio y documentos del sitio.
-
 Cómo abrirlo
 Abre Plantilla.html en un navegador para ver la página base. Desde ahí puedes ir a la versión extendida. El proyecto utiliza archivos locales y no incluye un proceso de compilación.
